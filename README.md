@@ -46,6 +46,7 @@ Mahasiswa mampu mengevaluasi keamanan dasar aplikasi web melalui pengujian dan a
 cd src
 npm install
 npm test
+npm run test:keamanan
 ```
 
 Hasil yang diharapkan: **94 tes, 89 lulus, 0 gagal, 5 dilewati**. Lima tes yang dilewati adalah tes integrasi MySQL.
@@ -63,14 +64,18 @@ Tes per berkas:
 | `tests/keamanan/error-handler.test.js` | 3 | JSON rusak, body besar, error tanpa detail |
 | `tests/keamanan/kunci-api.test.js` | 5 | Redaksi rahasia, `.env.example`, `.gitignore`, respons |
 
-Tes integrasi dengan MySQL (opsional). Jalankan semua perintah berikut di dalam folder `src/`, bukan di root repo:
+Tes integrasi dengan MySQL (opsional). Jalankan perintah berikut di dalam folder `src/`, bukan di root repo. Jika terminal sudah berada di folder `src/`, lewati baris `cd src`.
 
 ```bash
 cd src
-cp .env.example .env                       # isi DB_USER dan DB_PASSWORD
-mysql -u root -p < database/schema.sql     # membuat tabel dan tiga produk contoh
+cp .env.example .env
+mysql -u root -p < database/schema.sql
 INTEGRASI_DB=1 npm run test:integrasi
 ```
+
+- Setelah `.env` dibuat, isi `DB_USER` dan `DB_PASSWORD` dengan nilai MySQL Anda.
+- `mysql -u root -p` meminta password di terminal. Perintah ini membuat tabel dan tiga produk contoh.
+- Jangan menulis komentar `#` di samping perintah. macOS memakai zsh, dan zsh akan menganggap komentar itu sebagai argumen tambahan sehingga perintah gagal.
 
 Laporan tabel hasil tes: `npm run test:laporan` menulis `hasil-pengujian.md`.
 
