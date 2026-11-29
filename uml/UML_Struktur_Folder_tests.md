@@ -14,7 +14,7 @@ flowchart TB
         API["api/<br/>api.test.js<br/>status-http.test.js"]
         INTEG["integrasi/<br/>integrasi.test.js<br/>alur-tiruan.test.js"]
         SKEN["skenario/<br/>skenario.js<br/>skenario.test.js"]
-        KEAM["keamanan/<br/>sqli, xss, sanitasi,<br/>header, error-handler,<br/>kunci-api, sanitize-html,<br/>xss-lanjutan"]
+        KEAM["keamanan/<br/>sqli, xss, sanitasi,<br/>header, error-handler,<br/>kunci-api, sanitize-html,<br/>xss-lanjutan<br/>+ pasangan lemah dan kuat<br/>+ campuran lemah dan kuat"]
         HELP["helpers/<br/>lingkungan.js<br/>stub-db.js<br/>server-uji.js<br/>bentuk-respons.js"]
     end
 
@@ -166,6 +166,9 @@ mindmap
       header keamanan
       error handler
       API key
+      pasangan lemah dan kuat
+        header, XSS, SQLi, API key
+        campuran sebagai contoh gabungan
     helpers
       lingkungan
       stub database
