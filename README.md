@@ -63,9 +63,10 @@ Tes per berkas:
 | `tests/keamanan/error-handler.test.js` | 3 | JSON rusak, body besar, error tanpa detail |
 | `tests/keamanan/kunci-api.test.js` | 5 | Redaksi rahasia, `.env.example`, `.gitignore`, respons |
 
-Tes integrasi dengan MySQL (opsional):
+Tes integrasi dengan MySQL (opsional). Jalankan semua perintah berikut di dalam folder `src/`, bukan di root repo:
 
 ```bash
+cd src
 cp .env.example .env                       # isi DB_USER dan DB_PASSWORD
 mysql -u root -p < database/schema.sql     # membuat tabel dan tiga produk contoh
 INTEGRASI_DB=1 npm run test:integrasi
