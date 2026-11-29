@@ -1,0 +1,24 @@
+{
+  "name": "ti501-pertemuan12-keamanan-web",
+  "version": "1.0.0",
+  "description": "Pertemuan 12 TI-501 - Test scenario, unit/API/integration testing, frontend-backend-database, validasi response, status HTTP, dan analisis hasil pengujian",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "test:integrasi": "node --test tests/integrasi/integrasi.test.js",
+    "test:laporan": "node --test --test-reporter=tap | node scripts/ringkas-hasil.js > hasil-pengujian.md"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.3",
+    "mysql2": "^3.9.2",
+    "openai": "^4.91.1"
+  },
+  "engines": {
+    "node": ">=18.2.0"
+  }
+}
