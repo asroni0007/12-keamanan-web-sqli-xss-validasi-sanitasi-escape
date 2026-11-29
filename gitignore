@@ -1,0 +1,14 @@
+# Dependensi (npm install ulang di komputer masing-masing)
+node_modules/
+
+# Rahasia: jangan pernah di-commit. Salin dari .env.example lalu isi sendiri.
+.env
+.env.*
+!.env.example
+
+# Hasil laporan lokal dari npm run test:laporan
+hasil-pengujian.md
+
+# File sistem
+.DS_Store
+Thumbs.db
