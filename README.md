@@ -18,7 +18,7 @@ Mahasiswa mampu mengevaluasi keamanan dasar aplikasi web melalui pengujian dan a
 | `assets/` | Diagram alur pertahanan berlapis, query aman, dan output aman (SVG) |
 | `demo-opsional/` | Demo DOM-based XSS: data dari `location.hash` dipasang lewat `textContent` |
 | `tugas/` | Instruksi tugas, rubrik, checklist, dan template laporan |
-| `uml/` | Diagram UML struktur folder `src/tests/` (Mermaid) |
+| `uml/` | Diagram UML Mermaid: `UML_Struktur_Folder_tests.md` (struktur folder tes), `behavior/` (diagram behavior), dan `structural/` (diagram structural) |
 | `PANDUAN_UPLOAD.md` | Langkah upload ke GitHub, termasuk nama dotfiles yang benar |
 
 ## Yang Berubah dari Pertemuan 11
@@ -51,7 +51,10 @@ npm test
 npm run test:keamanan
 ```
 
-Hasil yang diharapkan: **117 tes, 112 lulus, 0 gagal, 5 dilewati**. Lima tes yang dilewati adalah tes integrasi MySQL.
+Hasil yang diharapkan ada dua kondisi:
+
+- **Tanpa MySQL** (`npm test`): **117 tes, 112 lulus, 0 gagal, 5 dilewati**. Lima tes yang dilewati adalah tes integrasi MySQL.
+- **Dengan MySQL** (`INTEGRASI_DB=1 npm test`, `schema.sql` sudah diimpor): **117 tes, 117 lulus, 0 gagal, 0 dilewati**.
 
 Untuk menjalankan satu berkas saja, gunakan `node` langsung, misalnya:
 
@@ -109,5 +112,5 @@ Laporan tabel hasil tes: `npm run test:laporan` menulis `hasil-pengujian.md`.
 ## Catatan
 
 - Langkah integrasi dengan MySQL membutuhkan `schema.sql` yang sudah diimpor. Tanpa itu, tes POST produk akan gagal.
-- Verifikasi: dengan MariaDB 10.11, `schema.sql` yang diimpor, dan `INTEGRASI_DB=1`, seluruh 117 tes lulus tanpa tes yang dilewati.
+- Verifikasi: di macOS dengan MySQL dan `schema.sql` yang diimpor, `INTEGRASI_DB=1 npm test` menghasilkan 117 tes lulus tanpa tes yang dilewati.
 - Pertahanan di paket ini adalah contoh belajar, bukan solusi produksi. Untuk produksi, pertimbangkan pustaka seperti `helmet`, rate limiting, dan autentikasi.
